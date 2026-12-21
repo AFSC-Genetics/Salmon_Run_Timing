@@ -94,57 +94,6 @@ node_metadata <- data.frame(
 
 p <- ggtree(ER_tree) %<+% d %<+% node_metadata
 
-# final_plot <- p + 
-#   geom_tiplab(aes(label=newlabel,
-#                   fontface = ifelse(newlabel %in% c("Chum esr2b*","Coho esr2b*",
-#                                                     "Atlantic Cod esr2a*","Atlantic Herring esr2a*",
-#                                                     "Coho esr1*", "Sockeye esr1*"), "bold", "plain"))) + 
-#   geom_nodepoint(aes(color = Event, shape = Event, size = Event), na.rm = TRUE) +
-#   geom_text2(aes(label = label, subset = !isTip & !is.na(as.numeric(label))), 
-#              hjust = 1.2, vjust = -0.5, size = 3, color = "darkgray") +
-#   geom_text2(aes(label = Event), hjust = 1.2, vjust = -1.5, na.rm = TRUE, size = 3.5, fontface = "bold") +
-#   scale_color_manual(
-#     name = "Duplication Event",
-#     values = c("1R/2R" = "#E41A1C", "Ss4R" = "#377EB8", "Ts3R" = "#4DAF4C"),
-#     breaks = c("1R/2R", "Ts3R", "Ss4R"),
-#     labels = c("1R/2R, ~ 450MYA", "Ts3R, ~325MYA", "Ss4R, ~106MYA"),
-#     na.translate = FALSE
-#   ) +
-#   scale_shape_manual(
-#     name = "Duplication Event",
-#     values = c("1R/2R" = 17, "Ss4R" = 15, "Ts3R" = 19),
-#     breaks = c("1R/2R", "Ts3R", "Ss4R"),
-#     labels = c("1R/2R, ~ 450MYA", "Ts3R, ~325MYA", "Ss4R, ~106MYA"),
-#     na.translate = FALSE
-#   ) + 
-#   scale_size_manual(
-#     name = "Duplication Event",
-#     values = c("1R/2R" = 4, "Ss4R" = 4, "Ts3R" = 4),
-#     breaks = c("1R/2R", "Ts3R", "Ss4R"),
-#     labels = c("1R/2R, ~ 450MYA", "Ts3R, ~325MYA", "Ss4R, ~106MYA"),
-#     na.translate = FALSE
-#   ) +
-#   theme_tree2()+
-#   theme_tree() +  
-#   theme(
-#     axis.text.x = element_blank(),
-#     axis.ticks.x = element_blank(),
-#     axis.line.x = element_blank(),
-#     legend.position = c(0.15, 0.65),
-#     legend.background = element_blank(),
-#     legend.box.background = element_blank()
-#   ) +
-#   geom_treescale(
-#     x = 0,               
-#     y = -1,              
-#     width = 0.5,         
-#     color = "black", 
-#     fontsize = 3
-#   ) +
-#   coord_cartesian(clip = "off") +
-#   scale_x_continuous(expand = expansion(mult = c(0, 0.35)))
-# print(final_plot)
-
 #### Final Plots Estrogen Receptors ####
 cb_palette <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", 
                 "#0072B2", "#D55E00", "#CC79A7", "#999999")
@@ -224,16 +173,8 @@ svglite::svglite(str_c("./figures/FigS6_EstrogenReceptorMLtree",format(Sys.Date(
 print(ER_plot)
 dev.off()
 
-####
-
 #### Lrrc9 ML Tree ####
-# #### Maximum likelihood tree from alignment
-
-library(ape)
-library(ggtree)
-library(treeio)
-library(phangorn)
-library(tidyverse)
+##### Maximum likelihood tree from alignment
 
 lrrc9_align <- read.phyDat("./data/fasta/lrrc9_Salmon_Alignment.fasta", format = "fasta", type = "DNA")
 
@@ -342,8 +283,6 @@ p <- ggtree(lrrc9_tree) %>%
 
 final_lrrc9_plot <- p + 
   geom_tiplab(aes(label=newlabel),size=6) + 
-  #geom_nodelab(size = 3, hjust = -0.1, vjust = -0.3, color = "black") +
-  # Draw the clean, dedicated phylogenetic scale bar
   geom_treescale(
     x = 0.15,               
     y = 1.15,              
@@ -368,8 +307,6 @@ final_lrrc9_plot <- ggtree(lrrc9_tree, size=0.25) %>%
   rotate(13) %>%
   rotate(12) %<+% d  + 
   geom_tiplab(aes(label=newlabel),size=6/.pt) + 
-  #geom_nodelab(size = 3, hjust = -0.1, vjust = -0.3, color = "black") +
-  # Draw the clean, dedicated phylogenetic scale bar
   geom_treescale(
     x = 0.15,               
     y = 1.15,              
@@ -387,13 +324,7 @@ final_lrrc9_plot
 dev.off()
 
 #### esr2b ML Tree ####
-# #### Maximum likelihood tree from alignment
-
-library(ape)
-library(ggtree)
-library(treeio)
-library(phangorn)
-library(tidyverse)
+##### Maximum likelihood tree from alignment
 
 esr2b_align <- read.phyDat("./data/fasta/esr2b_Salmon_Alignment.fasta", format = "fasta", type = "DNA")
 
@@ -528,8 +459,6 @@ p <- ggtree(esr2b_tree) %>%
 
 final_esr2b_plot <- p + 
   geom_tiplab(aes(label=newlabel),size= 6) + 
-  #geom_nodelab(size = 3, hjust = -0.1, vjust = -0.3, color = "black") +
-  # Draw the clean, dedicated phylogenetic scale bar
   geom_treescale(
     x = 0.15,               
     y = 1.15,              
@@ -546,7 +475,6 @@ final_esr2b_plot
 dev.off()
 
 # For science, svg #
-
 final_esr2b_plot <- ggtree(esr2b_tree, size=0.25) %>% 
   rotate(13) %>%
   rotate(12) %>%

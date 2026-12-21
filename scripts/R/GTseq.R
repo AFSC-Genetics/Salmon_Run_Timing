@@ -488,8 +488,6 @@ SRAsamps <- DeDupTib %>%
   filter(!is.na(SampleID))%>%
   filter(!(is.na(OkeV2_LG29_25455833_1) & is.na(OkeV2_LG35_28165076_1)))
 
-#
-
 #How many samples genotyped for at least one locus 
 MixGenosDeDup %>%
        filter(!grepl(pattern="Undetermined|QC|NTC|empty",indiv))%>% #remove the 
@@ -743,8 +741,6 @@ p_Sockeye <- DailyFreq %>%
        shape = "Population, Locus")
 
 #Model fits weren't explored because of very low sample sizes by location and locus (n=3)
-
-
 
 ### Plot for S5 ### 
 
